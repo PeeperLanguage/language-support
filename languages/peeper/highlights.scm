@@ -281,8 +281,9 @@
   path: (scoped_identifier
     name: (identifier) @constructor))
 
+; Box::<i32>::name is a type's function, not a variant.
 (expression/scoped_identifier
-  scope: [(generic_type) (generic_path) (scoped_identifier)]
+  scope: [(generic_type) (scoped_identifier)]
   name: (identifier) @constructor)
 
 (variant_pattern
