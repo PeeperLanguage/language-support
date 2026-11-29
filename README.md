@@ -14,7 +14,7 @@ This extension currently provides:
 
 ## Struct literals and grammar integration
 
-Named struct literals use `Point.{ x = 1, y = 2 }`. Generic and qualified forms include `Box<i32>.{ value = 1 }` and `geometry::Point.{ x = 1 }`. Inferred literals use `.{ ... }`, fields use `field = value`, and enum payloads use `Result<Point>::Ok with Point.{ x = 1 }` or `with .{ x = 1 }`. See `main.peep` for parsing/highlighting examples, including control headers.
+Named struct literals use `Point::{ x = 1, y = 2 }`. Generic and qualified forms include `Box::<i32>::{ value = 1 }` and `geometry::Point::{ x = 1 }`. Inferred literals use `.{ ... }`, fields use `field = value`, and enum payloads use `Result<Point>::Ok with Point::{ x = 1 }` or `with .{ x = 1 }`. See `main.peep` for parsing/highlighting examples, including control headers.
 
 `extension.toml` loads the published `tree-sitter-peeper` grammar from remote `master`. Local parser/query tests use the sibling grammar checkout; Zed fetches the revision configured in `extension.toml`.
 

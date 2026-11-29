@@ -123,14 +123,14 @@
   (scoped_identifier
     name: (identifier) @type))
 
-; Box::<i32>.{} and Box::<i32>::new: the name given types is a type.
+; Box::<i32>::{} and Box::<i32>::new: the name given types is a type.
 (struct_literal
   type: (generic_path
-    name: [(identifier) (scoped_identifier name: (identifier))] @type))
+    name: [(identifier) @type (scoped_identifier name: (identifier) @type)]))
 
 (scoped_identifier
   scope: (generic_path
-    name: [(identifier) (scoped_identifier name: (identifier))] @type))
+    name: [(identifier) @type (scoped_identifier name: (identifier) @type)]))
 
 (scoped_identifier
   scope: (identifier) @type)

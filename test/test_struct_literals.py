@@ -23,16 +23,16 @@ class StructLiteralTests(unittest.TestCase):
 
     def test_literal_captures(self):
         cases = [
-            ("Point.{ x = 1 }", "Point", "type"),
-            ("Box<i32>.{ x = 1 }", "Box", "type"),
-            ("geometry::Point.{ x = 1 }", "Point", "type"),
-            ("pkg::geometry::Point.{ x = 1 }", "Point", "type"),
-            ("pkg::Box<i32>.{ x = 1 }", "Box", "type"),
-            ("Outer<i32>::Inner.{ x = 1 }", "Inner", "type"),
-            ("Outer<i32>::Inner<Point>.{ x = 1 }", "Inner", "type"),
+            ("Point::{ x = 1 }", "Point", "type"),
+            ("Box::<i32>::{ x = 1 }", "Box", "type"),
+            ("geometry::Point::{ x = 1 }", "Point", "type"),
+            ("pkg::geometry::Point::{ x = 1 }", "Point", "type"),
+            ("pkg::Box::<i32>::{ x = 1 }", "Box", "type"),
+            ("Outer<i32>::Inner::{ x = 1 }", "Inner", "type"),
+            ("Outer<i32>::Inner::<Point>::{ x = 1 }", "Inner", "type"),
             (".{ x = 1 }", "x", "property"),
             ("Result<i32>::Ok with .{ x = 1 }", "Ok", "constructor"),
-            ("Result<i32>::Ok with Point.{ x = 1 }", "Ok", "constructor"),
+            ("Result<i32>::Ok with Point::{ x = 1 }", "Ok", "constructor"),
             ("Result::Ok with .{ x = 1 }", "Ok", "constructor"),
             ("pkg::Result::Ok with .{ x = 1 }", "Ok", "constructor"),
             ("Result<i32>::Pending", "Pending", "constructor"),
@@ -57,7 +57,10 @@ class StructLiteralTests(unittest.TestCase):
                     self.assertIn((capture, name), captures)
                     if "x =" in expression:
                         self.assertIn(("property", "x"), captures)
-                        self.assertIn(("punctuation.delimiter", "."), captures)
+                        # A literal opens with `::` after its type, `.` without one.
+                        opener = "." if ".{" in expression else "::"
+                        kind = "punctuation.delimiter" if opener == "." else "operator"
+                        self.assertIn((kind, opener), captures)
                     if capture == "type":
                         self.assertNotIn(("constructor", name), captures)
                     if " with " in expression:

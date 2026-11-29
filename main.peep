@@ -13,24 +13,24 @@ enum Result<T> {
 }
 
 fn main() {
-    let point = Point.{ x = 1, y = 2 };
+    let point = Point::{ x = 1, y = 2 };
     let inferred: Point = .{ x = 1, y = 2 };
-    let boxed = Box<Point>.{ value = point };
-    let named = Result<Point>::Ok with Point.{ x = 1, y = 2 };
+    let boxed = Box::<Point>::{ value = point };
+    let named = Result<Point>::Ok with Point::{ x = 1, y = 2 };
     let inferred_payload = Result<Point>::Ok with .{ x = 1, y = 2 };
-    if point.x == Point.{ x = 1, y = 2 }.x {
+    if point.x == Point::{ x = 1, y = 2 }.x {
         print("Equal x");
     }
 }
 
 // Syntax-only examples: qualified types and methods need matching declarations.
 fn qualified() {
-    let point = geometry::Point.{ x = 1, y = 2 };
-    let boxed = pkg::Box<i32>.{ value = 1 };
-    let deep = pkg::geometry::Point.{};
-    let scoped = Outer<i32>::Inner.{};
-    if pkg::Box<i32>.{ value = 1 }.ready() {}
-    for item in pkg::Box<i32>.{ value = 1 }.items() {}
+    let point = geometry::Point::{ x = 1, y = 2 };
+    let boxed = pkg::Box::<i32>::{ value = 1 };
+    let deep = pkg::geometry::Point::{};
+    let scoped = Outer<i32>::Inner::{};
+    if pkg::Box::<i32>::{ value = 1 }.ready() {}
+    for item in pkg::Box::<i32>::{ value = 1 }.items() {}
 }
 
 // Payload names, patterns, destructuring and `orelse`.
