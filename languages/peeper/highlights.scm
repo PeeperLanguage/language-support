@@ -40,7 +40,6 @@
   (mut)
   (in)
   (is)
-  (with)
   (comptime)
   (move)
   (iface)
@@ -286,8 +285,17 @@
   scope: [(generic_type) (scoped_identifier)]
   name: (identifier) @constructor)
 
-(variant_pattern
-  payload: (identifier) @variable)
+; Shape::Circle::(2) and Shape::Circle::(r) => {}: the last name is a case.
+(path_value
+  path: (scoped_identifier
+    name: (identifier) @constructor))
+
+(path_pattern
+  path: (scoped_identifier
+    name: (identifier) @constructor))
+
+(path_pattern
+  binding: (identifier) @variable)
 
 (destructure_field
   name: (identifier) @property)
@@ -301,6 +309,6 @@
  (#any-of? @keyword
   "import" "type" "const" "let" "mut" "fn"
   "struct" "iface" "enum" "union" "error"
-  "if" "else" "match" "for" "in" "is" "with"
+  "if" "else" "match" "for" "in" "is"
   "break" "continue" "return" "comptime" "move"
   "catch" "orelse" "as" "defer" "panic" "unsafe" "where"))
