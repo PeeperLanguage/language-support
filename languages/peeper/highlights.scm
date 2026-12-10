@@ -300,6 +300,9 @@
 (present_pattern
   binding: (identifier) @variable)
 
+(match_arm
+  binding: (identifier) @variable)
+
 (destructure_field
   name: (identifier) @property)
 
