@@ -297,6 +297,9 @@
 (path_pattern
   binding: (identifier) @variable)
 
+(present_pattern
+  binding: (identifier) @variable)
+
 (destructure_field
   name: (identifier) @property)
 
