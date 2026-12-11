@@ -312,6 +312,9 @@
 (array_pattern
   binding: (identifier) @variable)
 
+(tuple_pattern
+  binding: (identifier) @variable)
+
 (fallback_pattern) @variable.special
 
 ((identifier) @keyword
