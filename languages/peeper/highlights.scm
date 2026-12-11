@@ -309,6 +309,9 @@
 (destructure_field
   binding: (identifier) @variable)
 
+(array_pattern
+  binding: (identifier) @variable)
+
 (fallback_pattern) @variable.special
 
 ((identifier) @keyword
