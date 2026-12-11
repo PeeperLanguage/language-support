@@ -51,7 +51,7 @@ fn read_slot(slot: Slot) -> i32 {
 fn read_shape(shape: Shape, maybe: ?i32, pair: Pair) -> i32 {
     if &shape is Shape::Circle { return shape.radius; }
     if !(shape is Shape::Code) { return 0; }
-    let .{ first as head, tag, .. } = pair;
+    let .{ first as head, tag, ... } = pair;
     let count = maybe orelse head;
     let item = maybe orelse { return tag; };
     return shape + count + item;
